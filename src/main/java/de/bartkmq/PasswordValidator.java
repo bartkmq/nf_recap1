@@ -14,19 +14,19 @@ public class PasswordValidator {
             return false;
         }
 
-        Boolean passesDigitCheck = hasMinLength(password, 8);
+        boolean passesDigitCheck = hasMinLength(password, 8);
         if (!passesDigitCheck) return false;
 
-        Boolean passesLowerCaseCheck = containsLowerCase(password);
+        boolean passesLowerCaseCheck = containsLowerCase(password);
         if (!passesLowerCaseCheck) return false;
 
-        Boolean passesUpperCaseCheck = containsUpperCase(password);
+        boolean passesUpperCaseCheck = containsUpperCase(password);
         if (!passesUpperCaseCheck) return false;
 
-        Boolean passesCommonPwCheck = !isCommonPassword(password);
+        boolean passesCommonPwCheck = !isCommonPassword(password);
         if (!passesCommonPwCheck) return false;
 
-        Boolean passesSpecialCharCheck = containsSpecialChar(password, "*#?<>");
+        boolean passesSpecialCharCheck = containsSpecialChar(password, "*#?<>");
         if (!passesSpecialCharCheck) return false;
 
         int characterGroups = 0;
@@ -34,7 +34,7 @@ public class PasswordValidator {
         characterGroups += passesLowerCaseCheck ? 1 : 0;
         characterGroups += passesUpperCaseCheck ? 1 : 0;
         characterGroups += passesSpecialCharCheck ? 1 : 0;
-        Boolean passesCharacterGroupCheck = (characterGroups >= 3);
+        boolean passesCharacterGroupCheck = (characterGroups >= 3);
 
         return passesDigitCheck
                 && passesLowerCaseCheck
@@ -49,15 +49,30 @@ public class PasswordValidator {
     }
 
     protected static boolean containsDigit(String password) {
-        return password.chars().anyMatch(Character::isDigit);
+        boolean doesContainDigit = false;
+        for (char c : password.toCharArray()) {
+            if (Character.isDigit(c)) doesContainDigit = true;
+        }
+        return doesContainDigit;
+        //return password.chars().anyMatch(Character::isDigit);
     }
 
     protected static boolean containsLowerCase(String password) {
-        return password.chars().anyMatch(Character::isLowerCase);
+        boolean doesContainLowerCase = false;
+        for (char c : password.toCharArray()) {
+            if (Character.isLowerCase(c)) doesContainLowerCase = true;
+        }
+        return doesContainLowerCase;
+        //return password.chars().anyMatch(Character::isLowerCase);
     }
 
     protected static boolean containsUpperCase(String password) {
-        return password.chars().anyMatch(Character::isUpperCase);
+        boolean doesContainUpperCase = false;
+        for (char c : password.toCharArray()) {
+            if (Character.isUpperCase(c)) doesContainUpperCase = true;
+        }
+        return doesContainUpperCase;
+        //return password.chars().anyMatch(Character::isUpperCase);
     }
 
 
@@ -72,10 +87,19 @@ public class PasswordValidator {
         // leere Allowlist ist immer Wahr
         if (allowed.isEmpty())
             return true;
+
+        boolean doesContainSpecialChar = false;
+        for (char c : password.toCharArray()) {
+            if (allowed.contains(Character.toString(c))) {
+                doesContainSpecialChar = true;
+            }
+        }
+        return doesContainSpecialChar;
+
         // .contains kann nur umständlich über jeweils neuen String genutz werden, daher .indexOf
-        return password.chars().anyMatch(
-                letter -> allowed.indexOf(letter) != -1
-        );
+        //return password.chars().anyMatch(
+        //        letter -> allowed.indexOf(letter) != -1
+        //);
     }
 
 
