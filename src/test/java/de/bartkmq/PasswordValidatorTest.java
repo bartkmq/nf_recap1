@@ -11,9 +11,15 @@ class PasswordValidatorTest {
     @Test
     void isValid() {
         assertTrue(PasswordValidator.isValid("fjdsklf*KDAFSLJ53"));
+        assertTrue(PasswordValidator.isValid("   tfgh345*'sdfNMKFDN??45   ")); // führendes/abschließendes Passwort
 
-        assertFalse(PasswordValidator.isValid("password123"));
+        // langes valides Passwort
+        assertTrue(PasswordValidator.isValid("ffgjdsklf*KDAhdFSrtLJ53fjdsklf*KDAFSLJ453fjdsklf*KDAFSLJ53fjsdfdsklf*KDAFSLJ53"));
+
+        assertFalse(PasswordValidator.isValid("password123")); // u.a. keine Großbuchstaben
         assertFalse(PasswordValidator.isValid(""));
+        assertFalse(PasswordValidator.isValid("hmkfkmgh")); // nur Kleinbuchstaben
+        assertFalse(PasswordValidator.isValid("JFJIOSDFJIOKNLJN")); // nur Großbuchstaben
     }
 
     @Test
