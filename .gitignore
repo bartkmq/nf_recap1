@@ -12,6 +12,7 @@ target/
 *.iws
 *.iml
 *.ipr
+/shelf
 
 ### Eclipse ###
 .apt_generated
