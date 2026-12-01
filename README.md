@@ -17,6 +17,16 @@ Recap Projekt zur Passwortvalidierung um Java Basics Kenntnisse zu prüfen
 - mindestens ein Sonderzeichen (*, \#, \?, \<, \>)
 - mindestens 3 von 4 Zeichengruppen (Groß, Klein, Ziffer, Sonderzeichen)
 
+## Nutzung
+
+- API: Boolean PasswordValidator.isValid(String password)
+- CLI: Passwort auf Anfrage eingeben
+
+## Build/Run/Tests
+
+- lokal: `mvn clean verify`
+- Artefakt: `mvn package`
+
 ### Built With
 
 * [![Java](https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white)](https://www.java.com)
