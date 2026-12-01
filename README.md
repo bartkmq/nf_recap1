@@ -2,6 +2,8 @@
     <h1 style="text-align: center;">NF Recap 1 - Passwortvalidierung</h1>
 </div>
 
+[![Java CI with Maven](https://github.com/bartkmq/nf_recap1/actions/workflows/main.yml/badge.svg)](https://github.com/bartkmq/nf_recap1/actions/workflows/main.yml)
+
 ## About The Project
 
 Recap Projekt zur Passwortvalidierung um Java Basics Kenntnisse zu prüfen
