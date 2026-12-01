@@ -8,11 +8,25 @@ public class PasswordValidator {
     public static Set<String> COMMON_PASSWORDS = Set.of("password", "123", "admin", "passwort");
 
     public static boolean isValid(String password) {
-        return hasMinLength(password, 8)
-                && containsDigit(password)
-                && containsUpperAndLower(password)
-                && !isCommonPassword(password)
-                && containsSpecialChar(password, "*#?<>");
+        Boolean passesDigitCheck = hasMinLength(password, 8);
+        Boolean passesLowerCaseCheck = containsLowerCase(password);
+        Boolean passesUpperCaseCheck = containsUpperCase(password);
+        Boolean passesCommonPwCheck = !isCommonPassword(password);
+        Boolean passesSpecialCharCheck = containsSpecialChar(password, "*#?<>");
+
+        int characterGroups = 0;
+        characterGroups += passesDigitCheck ? 1 : 0;
+        characterGroups += passesLowerCaseCheck ? 1 : 0;
+        characterGroups += passesUpperCaseCheck ? 1 : 0;
+        characterGroups += passesSpecialCharCheck ? 1 : 0;
+        Boolean passesCharacterGroupCheck = (characterGroups >= 3);
+
+        return passesDigitCheck
+                && passesLowerCaseCheck
+                && passesUpperCaseCheck
+                && passesCommonPwCheck
+                && passesSpecialCharCheck
+                && passesCharacterGroupCheck;
     }
 
     protected static boolean hasMinLength(String password, int min) {
@@ -23,10 +37,14 @@ public class PasswordValidator {
         return password.chars().anyMatch(Character::isDigit);
     }
 
-    protected static boolean containsUpperAndLower(String password) {
-        return password.chars().anyMatch(Character::isUpperCase)
-                && password.chars().anyMatch(Character::isLowerCase);
+    protected static boolean containsLowerCase(String password) {
+        return password.chars().anyMatch(Character::isLowerCase);
     }
+
+    protected static boolean containsUpperCase(String password) {
+        return password.chars().anyMatch(Character::isUpperCase);
+    }
+
 
     protected static boolean isCommonPassword(String password) {
         var passwordTrimmed = password.trim();

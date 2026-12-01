@@ -36,15 +36,27 @@ class PasswordValidatorTest {
     }
 
     @Test
-    void containsUpperAndLower() {
-        assertTrue(PasswordValidator.containsUpperAndLower("abcABC"));
-        assertTrue(PasswordValidator.containsUpperAndLower("aA"));
+    void containsLowerCase() {
+        assertTrue(PasswordValidator.containsLowerCase("abcABC"));
+        assertTrue(PasswordValidator.containsLowerCase("aA"));
+        assertTrue(PasswordValidator.containsLowerCase("a"));
+        assertTrue(PasswordValidator.containsLowerCase("abbbbbbbbb"));
 
-        assertFalse(PasswordValidator.containsUpperAndLower("a"));
-        assertFalse(PasswordValidator.containsUpperAndLower("abbbbbbbbb"));
-        assertFalse(PasswordValidator.containsUpperAndLower("A"));
-        assertFalse(PasswordValidator.containsUpperAndLower("ABBBBBBBBBBBBBBBBBB"));
-        assertFalse(PasswordValidator.containsUpperAndLower(""));
+        assertFalse(PasswordValidator.containsLowerCase("A"));
+        assertFalse(PasswordValidator.containsLowerCase("ABBBBBBBBBBBBBBBBBB"));
+        assertFalse(PasswordValidator.containsLowerCase(""));
+    }
+
+    @Test
+    void containsUpperCase() {
+        assertTrue(PasswordValidator.containsUpperCase("abcABC"));
+        assertTrue(PasswordValidator.containsUpperCase("aA"));
+        assertTrue(PasswordValidator.containsUpperCase("A"));
+        assertTrue(PasswordValidator.containsUpperCase("ABBBBBBBBBBBBBBBBBB"));
+
+        assertFalse(PasswordValidator.containsUpperCase("a"));
+        assertFalse(PasswordValidator.containsUpperCase("abbbbbbbbb"));
+        assertFalse(PasswordValidator.containsUpperCase(""));
     }
 
     @ParameterizedTest
