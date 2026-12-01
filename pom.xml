@@ -9,7 +9,7 @@
     <version>1.0</version>
     <packaging>jar</packaging>
 
-    <name>Neue Fische Recap 1 - Passwortvalidierung</name>
+    <name>NF Recap 1 - Passwortvalidierung</name>
     <description>Recap Projekt zur Passwortvalidierung um Java Basics Kenntnisse zu prüfen</description>
 
     <scm>
