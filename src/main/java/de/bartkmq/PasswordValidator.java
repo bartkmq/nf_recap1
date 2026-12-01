@@ -36,12 +36,7 @@ public class PasswordValidator {
         characterGroups += passesSpecialCharCheck ? 1 : 0;
         boolean passesCharacterGroupCheck = (characterGroups >= 3);
 
-        return passesDigitCheck
-                && passesLowerCaseCheck
-                && passesUpperCaseCheck
-                && passesCommonPwCheck
-                && passesSpecialCharCheck
-                && passesCharacterGroupCheck;
+        return passesCharacterGroupCheck;
     }
 
     protected static boolean hasMinLength(String password, int min) {
