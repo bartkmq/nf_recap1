@@ -5,14 +5,23 @@ import java.util.Set;
 
 public class PasswordValidator {
 
-    public static Set<String> COMMON_PASSWORDS = Set.of("password", "123", "admin", "passwort");
+    public static final Set<String> COMMON_PASSWORDS = Set.of("password", "123", "admin", "passwort");
 
     public static boolean isValid(String password) {
         Boolean passesDigitCheck = hasMinLength(password, 8);
+        if (!passesDigitCheck) return false;
+
         Boolean passesLowerCaseCheck = containsLowerCase(password);
+        if (!passesLowerCaseCheck) return false;
+
         Boolean passesUpperCaseCheck = containsUpperCase(password);
+        if (!passesUpperCaseCheck) return false;
+
         Boolean passesCommonPwCheck = !isCommonPassword(password);
+        if (!passesCommonPwCheck) return false;
+
         Boolean passesSpecialCharCheck = containsSpecialChar(password, "*#?<>");
+        if (!passesSpecialCharCheck) return false;
 
         int characterGroups = 0;
         characterGroups += passesDigitCheck ? 1 : 0;
