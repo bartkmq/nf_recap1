@@ -7,7 +7,13 @@ public class PasswordValidator {
 
     public static final Set<String> COMMON_PASSWORDS = Set.of("password", "123", "admin", "passwort");
 
+    /// @param password Das zu prüfende Passwort
+    /// @return True wenn nicht-null und gültig, ansonsten False
     public static boolean isValid(String password) {
+        if (password == null) {
+            return false;
+        }
+
         Boolean passesDigitCheck = hasMinLength(password, 8);
         if (!passesDigitCheck) return false;
 
