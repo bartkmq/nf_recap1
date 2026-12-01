@@ -44,30 +44,15 @@ public class PasswordValidator {
     }
 
     protected static boolean containsDigit(String password) {
-        boolean doesContainDigit = false;
-        for (char c : password.toCharArray()) {
-            if (Character.isDigit(c)) doesContainDigit = true;
-        }
-        return doesContainDigit;
-        //return password.chars().anyMatch(Character::isDigit);
+        return password.chars().anyMatch(Character::isDigit);
     }
 
     protected static boolean containsLowerCase(String password) {
-        boolean doesContainLowerCase = false;
-        for (char c : password.toCharArray()) {
-            if (Character.isLowerCase(c)) doesContainLowerCase = true;
-        }
-        return doesContainLowerCase;
-        //return password.chars().anyMatch(Character::isLowerCase);
+        return password.chars().anyMatch(Character::isLowerCase);
     }
 
     protected static boolean containsUpperCase(String password) {
-        boolean doesContainUpperCase = false;
-        for (char c : password.toCharArray()) {
-            if (Character.isUpperCase(c)) doesContainUpperCase = true;
-        }
-        return doesContainUpperCase;
-        //return password.chars().anyMatch(Character::isUpperCase);
+        return password.chars().anyMatch(Character::isUpperCase);
     }
 
 
@@ -83,18 +68,10 @@ public class PasswordValidator {
         if (allowed.isEmpty())
             return true;
 
-        boolean doesContainSpecialChar = false;
-        for (char c : password.toCharArray()) {
-            if (allowed.contains(Character.toString(c))) {
-                doesContainSpecialChar = true;
-            }
-        }
-        return doesContainSpecialChar;
-
         // .contains kann nur umständlich über jeweils neuen String genutz werden, daher .indexOf
-        //return password.chars().anyMatch(
-        //        letter -> allowed.indexOf(letter) != -1
-        //);
+        return password.chars().anyMatch(
+                letter -> allowed.indexOf(letter) != -1
+        );
     }
 
 
