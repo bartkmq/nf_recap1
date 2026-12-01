@@ -14,7 +14,10 @@ public class PasswordValidator {
             return false;
         }
 
-        boolean passesDigitCheck = hasMinLength(password, 8);
+        boolean passesLengthCheck = hasMinLength(password, 8);
+        if (!passesLengthCheck) return false;
+
+        boolean passesDigitCheck = containsDigit(password);
         if (!passesDigitCheck) return false;
 
         boolean passesLowerCaseCheck = containsLowerCase(password);
