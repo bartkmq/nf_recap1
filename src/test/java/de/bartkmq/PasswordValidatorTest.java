@@ -20,6 +20,7 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.isValid(""));
         assertFalse(PasswordValidator.isValid("hmkfkmgh")); // nur Kleinbuchstaben
         assertFalse(PasswordValidator.isValid("JFJIOSDFJIOKNLJN")); // nur Großbuchstaben
+        assertFalse(PasswordValidator.isValid(null)); // null -> false
     }
 
     @Test
